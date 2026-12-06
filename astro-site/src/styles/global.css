@@ -631,6 +631,26 @@ footer {
     text-decoration: underline;
 }
 
+.blog-post .post-content table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.blog-post .post-content th,
+.blog-post .post-content td {
+    padding: 0.4rem 0.9rem;
+    border-bottom: 1px solid var(--light-gray);
+    text-align: left;
+    vertical-align: top;
+}
+
+.blog-post .post-content th {
+    border-bottom-width: 2px;
+}
+
 .back-link {
     display: inline-block;
     margin-bottom: 2rem;
