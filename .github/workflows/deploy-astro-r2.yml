@@ -62,9 +62,9 @@ jobs:
             esac
 
             if [ -n "$content_type" ]; then
-              wrangler r2 object put metacortex-engineer/"$key" --file "$file" --content-type "$content_type" --remote 2>/dev/null
+              wrangler r2 object put metacortex-engineer/"$key" --file "$file" --content-type "$content_type" --remote
             else
-              wrangler r2 object put metacortex-engineer/"$key" --file "$file" --remote 2>/dev/null
+              wrangler r2 object put metacortex-engineer/"$key" --file "$file" --remote
             fi
             echo "Uploaded: $key"
           done
