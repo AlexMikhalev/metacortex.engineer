@@ -13,6 +13,8 @@ On 17 December Anthropic published [Rattle](https://github.com/anthropics/rattle
 
 We have spent this autumn porting substrate code (Aho-Corasick, aHash, FxHash, a B+ tree) to [Goose](/post/goose-substrate-packages-bitexact-rust-port/) and to [five other languages](/post/six-languages-one-bit-exact-benchmark/). So the natural question for us was: how does Rattle compare with Goose, and what should our own verification work take from it?
 
+**Follow-up, 23 December:** we checked out Blood and ran the same benchmark in pure Blood. The results are in [Blood Against Goose and Rattle](/post/blood-vs-goose-rattle/). Rattle itself was not built or benchmarked.
+
 ## The short version
 
 **Rattle and Goose make opposite bets.**
