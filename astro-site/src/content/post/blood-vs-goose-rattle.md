@@ -2,7 +2,7 @@
 title: "Blood Against Goose and Rattle: a Rust-Speed Port with Runtime Contracts and No Proofs"
 subtitle: "Anomaly published Blood on 12 December and Anthropic published Rattle on 17 December. We checked out Blood, ported our bit-exact substrate benchmark to pure Blood, and measured it on a pinned Linux core beside Goose. Rattle stays a design comparison: it has no release binary, and its README sets a 4 to 6 hour Bazel bootstrap."
 slug: "blood-vs-goose-rattle"
-description: "A pure Blood port of the Aho-Corasick, aHash, FxHash and B+ tree benchmark matches the Rust sinks bit for bit and runs at 0.74x to 1.09x of our Rust reference across eight workloads on a pinned x86-64 Linux core. Goose builds the same automaton 21x slower. Rattle, Anthropic's proved Rust-like language, was not benchmarked; its own documents list what a verified build still does not promise."
+description: "A pure Blood port of the Aho-Corasick, aHash, FxHash and B+ tree benchmark matches the Rust sinks bit for bit and runs at 0.74x to 1.11x of our Rust reference across eight workloads on a pinned x86-64 Linux core. Goose builds the same automaton 21x slower. Rattle, Anthropic's proved Rust-like language, was not benchmarked; its own documents list what a verified build still does not promise."
 tags: ["blood", "goose", "rattle", "rust", "benchmarks", "programming-languages", "aho-corasick", "ahash", "b-tree", "formal-methods", "ai-agents"]
 author: "Dr Alexander Mikhalev"
 date: "2026-12-23"
@@ -13,7 +13,7 @@ On 12 December [anomalyco](https://github.com/anomalyco/blood) published **Blood
 
 ## The short version
 
-- **Blood is fast in our benchmark.** A pure Blood port matches the Rust sinks bit for bit, on the default seeds and on two alternate seed sets, and sits at **0.74x to 1.09x of our Rust reference** across the eight timed workloads. It is the second port, after Cleverlang, to stay within 10 percent of Rust on almost every cell.
+- **Blood is fast in our benchmark.** A pure Blood port matches the Rust sinks bit for bit, on the default seeds and on two alternate seed sets, and sits at **0.74x to 1.11x of our Rust reference** across the eight timed workloads. It is the second port, after Cleverlang, to hold every cell at or below 1.11x of Rust, and it is faster than our Rust reference on seven of the eight.
 - **Blood against Goose.** Blood builds the Aho-Corasick automaton about 20x faster than Goose (0.45 ms against 9.0 ms), scans the haystack about twice as fast (38.0 ms against 79.2 ms) and walks the ordered map about 1.4x faster. Goose is faster at FxHash, insert and remove, and ties on get.
 - **Blood proves nothing.** Its `requires` and `ensures` contracts are checked while the program runs. Its security policy says they are not proofs. Testing leans on services, property tests and a finite-model checking library. The ownership checker has known gaps, and the project says not to use Blood in production.
 - **Rattle was not benchmarked.** It has no release binary and its README describes a 4 to 6 hour Bazel bootstrap. Our comparison with Rattle is on design, from its documents and the AnTT probe in our [previous post](/post/rattle-vs-goose-proofs-that-reach-the-bytes/).
@@ -121,7 +121,7 @@ Rattle's documents and our AnTT probe from 18 December are the source for its co
 | What you trust | Goose compiler and the C compiler | the compiler, runtime, std, LLVM and any native code; the ownership checker is early | the front end, AnTT, the x86 and Linux model, the bootstrap |
 | Platforms | emits C; we ran it on macOS and Linux | macOS 15+ on Apple Silicon, Linux x86-64 and arm64; Windows experimental | x86-64 Linux only |
 | Project state | created August 2026, Apache-2.0, commits daily | created 12 December 2026, MIT, v0.0.20, pre-alpha, no back compatibility before 1.0 | created 17 December 2026, Apache-2.0, "Research preview. Not maintained and not accepting contributions." |
-| Measured here | 0.66x to 21.7x of Rust across these eight cells | 0.74x to 1.09x of Rust | not built, not benchmarked |
+| Measured here | 0.66x to 21.7x of Rust across these eight cells | 0.74x to 1.11x of Rust | not built, not benchmarked |
 
 Blood and Goose both make memory safety a type-checking question, but they answer it differently: Goose removes the heap and most of the language to make the safe default cheap; Blood keeps a full systems language and moves the proof of ownership onto the compiler, without making the programmer write lifetimes. Neither proves what a function computes. Rattle asks whether the function meets its contract for every input, and pays for that with a proof assistant, a verified backend and a toolchain measured in hours.
 
