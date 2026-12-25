@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250">
+  <rect width="400" height="250" rx="8" fill="#1a1a2e"/>
+  <g transform="translate(200,90)">
+    <rect x="-62" y="-40" width="124" height="80" rx="4" fill="none" stroke="#f59e0b" stroke-width="2"/>
+    <line x1="-62" y1="-14" x2="62" y2="-14" stroke="#f59e0b" stroke-width="1" opacity="0.4"/>
+    <line x1="-62" y1="12" x2="42" y2="12" stroke="#f59e0b" stroke-width="1" opacity="0.3"/>
+    <line x1="-62" y1="28" x2="20" y2="28" stroke="#f59e0b" stroke-width="1" opacity="0.25"/>
+    <rect x="-46" y="-30" width="18" height="10" rx="2" fill="#f59e0b" opacity="0.55"/>
+    <rect x="-22" y="-30" width="18" height="10" rx="2" fill="#f59e0b" opacity="0.35"/>
+    <rect x="2" y="-30" width="18" height="10" rx="2" fill="#f59e0b" opacity="0.2"/>
+    <polygon points="30,-32 44,-25 30,-18" fill="#f59e0b" opacity="0.9"/>
+    <circle cx="-47" cy="0" r="3.5" fill="#f59e0b" opacity="0.8"/>
+    <circle cx="-30" cy="0" r="3.5" fill="#f59e0b" opacity="0.6"/>
+    <circle cx="-13" cy="0" r="3.5" fill="#f59e0b" opacity="0.4"/>
+    <line x1="-47" y1="0" x2="-30" y2="0" stroke="#f59e0b" stroke-width="1" opacity="0.4"/>
+    <line x1="-30" y1="0" x2="-13" y2="0" stroke="#f59e0b" stroke-width="1" opacity="0.3"/>
+  </g>
+  <text x="200" y="160" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="600" fill="#e5e5e5">Terraphim Forge</text>
+  <text x="200" y="180" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#a3a3a3">Code forge for AI agents</text>
+  <g transform="translate(120,212)">
+    <rect x="0" y="0" width="52" height="16" rx="3" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.4"/>
+    <rect x="64" y="0" width="52" height="16" rx="3" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.3"/>
+    <rect x="128" y="0" width="52" height="16" rx="3" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.2"/>
+    <circle cx="26" cy="8" r="2.5" fill="#f59e0b" opacity="0.6"/>
+    <circle cx="90" cy="8" r="2.5" fill="#f59e0b" opacity="0.45"/>
+    <circle cx="154" cy="8" r="2.5" fill="#f59e0b" opacity="0.3"/>
+  </g>
+</svg>

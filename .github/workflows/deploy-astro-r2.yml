@@ -64,6 +64,8 @@ jobs:
               *.pdf) content_type="application/pdf" ;;
               *.txt) content_type="text/plain" ;;
               *.md) content_type="text/markdown; charset=utf-8" ;;
+              *.docx) content_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document" ;;
+              *.jsonld) content_type="application/ld+json" ;;
             esac
 
             if [ -n "$content_type" ]; then
