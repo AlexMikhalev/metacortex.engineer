@@ -1,15 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Nav from '../../components/Nav.astro';
-import Footer from '../../components/Footer.astro';
 import { getCollection } from 'astro:content';
-import '../../styles/global.css';
 
 const events = (await getCollection('event'))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 <BaseLayout title="Talks | Metacortex Engineer" description="Conference talks and presentations by Dr Alexander Mikhalev.">
-  <Nav />
   <div style="margin-top: 80px; padding: 2rem; max-width: 1200px; margin-left: auto; margin-right: auto;">
     <h1 class="section-title">Talks & Presentations</h1>
     <div class="experience-timeline">
@@ -35,5 +31,4 @@ const events = (await getCollection('event'))
       })}
     </div>
   </div>
-  <Footer />
 </BaseLayout>

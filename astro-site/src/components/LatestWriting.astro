@@ -1,0 +1,17 @@
+---
+import { formatDate, getPublishedPosts, postPath } from '../lib/posts';
+
+const posts = (await getPublishedPosts()).slice(0, 5);
+---
+<section id="writing">
+  <h2 class="section-title">Latest Writing</h2>
+  <ul class="writing-list">
+    {posts.map(post => (
+      <li>
+        <a href={postPath(post)}>{post.data.title}</a>
+        <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+      </li>
+    ))}
+  </ul>
+  <a href="/post/" class="btn btn-secondary">All posts</a>
+</section>

@@ -1,12 +1,18 @@
 ---
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
 export interface Props {
   title: string;
   description?: string;
   image?: string;
   canonical?: string;
+  /** Path of the Markdown version of this page, if there is one. */
+  markdown?: string;
 }
 
-const { title, description = 'Dr Alexander Mikhalev - AI Architect, Machine Learning & Systems Engineering', image = '/favicon.svg', canonical } = Astro.props;
+const { title, description = 'Dr Alexander Mikhalev - AI Architect, Machine Learning & Systems Engineering', image = '/favicon.svg', canonical, markdown } = Astro.props;
 const canonicalURL = canonical ? new URL(canonical) : new URL(Astro.url.pathname, Astro.site);
 const fullImage = new URL(image, Astro.site).href;
 ---
@@ -19,6 +25,7 @@ const fullImage = new URL(image, Astro.site).href;
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalURL.href} />
+    {markdown && <link rel="alternate" type="text/markdown" href={new URL(markdown, Astro.site).href} />}
     <meta name="generator" content={Astro.generator} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL.href} />
@@ -45,6 +52,10 @@ const fullImage = new URL(image, Astro.site).href;
     })} />
   </head>
   <body>
-    <slot />
+    <Nav />
+    <main>
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>

@@ -10,11 +10,21 @@ html {
 
 :root {
     --primary-dark: #2c2c2c;
-    --primary-gray: #757575;
+    --primary-gray: #636363;
     --light-gray: #b8b8b8;
     --off-white: #f5f5f5;
     --white: #ffffff;
     --accent: #4a4a4a;
+}
+
+:focus-visible {
+    outline: 3px solid var(--primary-dark);
+    outline-offset: 3px;
+}
+
+.contact :focus-visible,
+footer :focus-visible {
+    outline-color: var(--white);
 }
 
 body {
@@ -268,6 +278,37 @@ section {
     width: 60px;
     height: 3px;
     background: var(--primary-dark);
+}
+
+.writing-list {
+    list-style: none;
+    margin-bottom: 2rem;
+}
+
+.writing-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 2rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--light-gray);
+}
+
+.writing-list a {
+    color: var(--primary-dark);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.writing-list a:hover {
+    text-decoration: underline;
+}
+
+.writing-list time {
+    color: var(--primary-gray);
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
 .projects-grid {
@@ -570,6 +611,10 @@ footer {
     margin-bottom: 2rem;
 }
 
+.blog-post .post-meta a {
+    color: inherit;
+}
+
 .blog-post .post-content {
     line-height: 1.8;
 }
@@ -733,6 +778,11 @@ footer {
 
     section {
         padding: 3rem 1rem;
+    }
+
+    .writing-list li {
+        flex-direction: column;
+        gap: 0.25rem;
     }
 
     .blog-post {
@@ -901,5 +951,24 @@ footer {
 
     .book-cover {
         max-width: 220px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .btn:hover,
+    .project-card:hover,
+    .blog-card:hover {
+        transform: none;
     }
 }
