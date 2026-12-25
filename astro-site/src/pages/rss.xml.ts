@@ -1,11 +1,9 @@
 import rss from '@astrojs/rss';
-import { getCollection } from 'astro:content';
 import type { APIContext } from 'astro';
+import { getPublishedPosts, postPath, postSummary } from '../lib/posts';
 
 export async function GET(context: APIContext) {
-  const posts = (await getCollection('post'))
-    .filter(post => !post.data.draft)
-    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  const posts = await getPublishedPosts();
 
   return rss({
     title: 'Metacortex Engineer',
@@ -14,8 +12,8 @@ export async function GET(context: APIContext) {
     items: posts.map(post => ({
       title: post.data.title,
       pubDate: post.data.date,
-      description: post.data.description || post.data.subtitle || '',
-      link: `/post/${post.slug}/`,
+      description: postSummary(post),
+      link: postPath(post),
     })),
     customData: `<language>en-gb</language>`,
   });

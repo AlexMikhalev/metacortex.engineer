@@ -1,9 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Nav from '../../components/Nav.astro';
-import Footer from '../../components/Footer.astro';
 import { getCollection } from 'astro:content';
-import '../../styles/global.css';
+import { formatDate, postMarkdownPath } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getCollection('post');
@@ -16,22 +14,19 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await post.render();
 
-const formattedDate = post.data.date.toLocaleDateString('en-GB', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-});
+// Drafts are built but not listed, so they have no Markdown version.
+const markdown = post.data.draft ? undefined : postMarkdownPath(post);
 
 const tags = Array.isArray(post.data.tags) ? post.data.tags : [];
 ---
-<BaseLayout title={`${post.data.title} | Metacortex Engineer`} description={post.data.description || post.data.subtitle} image={post.data.ogImage} canonical={post.data.canonical}>
-  <Nav />
+<BaseLayout title={`${post.data.title} | Metacortex Engineer`} description={post.data.description || post.data.subtitle} image={post.data.ogImage} canonical={post.data.canonical} markdown={markdown}>
   <article class="blog-post">
     <a href="/post/" class="back-link">&larr; Back to Blog</a>
     <h1>{post.data.title}</h1>
     <p class="post-meta">
-      {formattedDate}
+      {formatDate(post.data.date)}
       {post.data.author && ` | ${post.data.author}`}
+      {markdown && <> | <a href={markdown}>Markdown</a></>}
     </p>
     <div class="post-content">
       <Content />
@@ -44,5 +39,4 @@ const tags = Array.isArray(post.data.tags) ? post.data.tags : [];
       </div>
     )}
   </article>
-  <Footer />
 </BaseLayout>

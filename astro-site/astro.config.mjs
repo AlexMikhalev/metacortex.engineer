@@ -10,5 +10,9 @@ export default defineConfig({
   redirects: {
     '/building-knowledge-graph-from-covid-medical-literature-kaggle-cord19-competition-f0178d2a19bd': '/post/building-knowledge-graph-from-covid-medical-literature-kaggle-cord19-competition/',
   },
+  markdown: {
+    // The default theme (github-dark) shows comments at 3.04:1, below WCAG AA.
+    shikiConfig: { theme: 'github-dark-default' },
+  },
   integrations: [sitemap()],
 });

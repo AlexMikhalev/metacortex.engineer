@@ -18,6 +18,7 @@ upload_file() {
     *.js)   content_type="application/javascript; charset=utf-8" ;;
     *.xml)  content_type="application/xml; charset=utf-8" ;;
     *.txt)  content_type="text/plain; charset=utf-8" ;;
+    *.md)   content_type="text/markdown; charset=utf-8" ;;
     *.json) content_type="application/json; charset=utf-8" ;;
     *.jpg|*.jpeg) content_type="image/jpeg" ;;
     *.png)  content_type="image/png" ;;

@@ -1,9 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Nav from '../../components/Nav.astro';
-import Footer from '../../components/Footer.astro';
 import { getCollection } from 'astro:content';
-import '../../styles/global.css';
 
 export async function getStaticPaths() {
   const projects = await getCollection('project');
@@ -24,7 +21,6 @@ const formattedDate = project.data.date.toLocaleDateString('en-GB', {
 const tags = Array.isArray(project.data.tags) ? project.data.tags : [];
 ---
 <BaseLayout title={`${project.data.title} | Metacortex Engineer`} description={project.data.summary}>
-  <Nav />
   <article class="blog-post">
     <a href="/#projects" class="back-link">&larr; Back to Projects</a>
     <h1>{project.data.title}</h1>
@@ -43,5 +39,4 @@ const tags = Array.isArray(project.data.tags) ? project.data.tags : [];
       </div>
     )}
   </article>
-  <Footer />
 </BaseLayout>

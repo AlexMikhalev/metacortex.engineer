@@ -1,4 +1,6 @@
 ---
+import { formatDate } from '../lib/posts';
+
 interface Props {
   title: string;
   date: Date;
@@ -7,17 +9,11 @@ interface Props {
 }
 
 const { title, date, description, slug } = Astro.props;
-
-const formattedDate = date.toLocaleDateString('en-GB', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-});
 ---
 <div class="blog-card">
   <h3 class="blog-card-title">
     <a href={`/post/${slug}/`}>{title}</a>
   </h3>
-  <p class="blog-card-date">{formattedDate}</p>
+  <p class="blog-card-date">{formatDate(date)}</p>
   {description && <p class="blog-card-excerpt">{description}</p>}
 </div>

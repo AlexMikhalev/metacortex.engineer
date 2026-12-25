@@ -30,6 +30,10 @@ jobs:
         working-directory: astro-site
         run: bun run build
 
+      - name: Test the built site
+        working-directory: astro-site
+        run: bun test
+
       - name: Setup Wrangler
         run: npm install -g wrangler
 
@@ -59,6 +63,7 @@ jobs:
               *.ttf) content_type="font/ttf" ;;
               *.pdf) content_type="application/pdf" ;;
               *.txt) content_type="text/plain" ;;
+              *.md) content_type="text/markdown; charset=utf-8" ;;
             esac
 
             if [ -n "$content_type" ]; then
