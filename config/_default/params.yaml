@@ -133,8 +133,8 @@ map:
   api_key: ''
   zoom: 15
 marketing:
-  google_analytics: 'G-J7D112V28F'
-  google_tag_manager: 'G-J7D112V28F'
+  google_analytics: ''
+  google_tag_manager: ''
   google_site_verification: ''
   baidu_site_verification: ''
   baidu_tongji: ''
