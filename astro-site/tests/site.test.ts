@@ -76,12 +76,17 @@ describe('llms.txt', () => {
       .toEqual(listedPosts.map(slug => `${site}/post/${slug}.md`));
   });
 
-  // public/cv/ is not in git: it is uploaded from a workstation, so a clean checkout does not build it.
-  test('every same-site link outside /cv/ points to a built file', () => {
-    const built = links.filter(l => l.startsWith(site) && !l.startsWith(`${site}/cv/`));
-    expect(built.length).toBeGreaterThan(listedPosts.length);
-    expect(built.filter(l => !existsSync(join(dist, target(l))))).toEqual([]);
+  test('every same-site link points to a built file', () => {
+    const sameSite = links.filter(l => l.startsWith(site));
+    expect(sameSite.length).toBeGreaterThan(listedPosts.length);
+    expect(sameSite.filter(l => !existsSync(join(dist, target(l))))).toEqual([]);
   });
+});
+
+test('every image and CV file that a page uses is in the build', () => {
+  const used = pages.flatMap(p => [...read(p).matchAll(/(?:src|href)="(\/(?:img|cv)\/[^"#?]*)/g)].map(m => m[1]));
+  expect(used.length).toBeGreaterThan(0);
+  expect([...new Set(used)].filter(path => !existsSync(join(dist, target(`${site}${path}`))))).toEqual([]);
 });
 
 test('the home page shows the five newest posts', () => {

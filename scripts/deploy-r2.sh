@@ -20,6 +20,7 @@ upload_file() {
     *.txt)  content_type="text/plain; charset=utf-8" ;;
     *.md)   content_type="text/markdown; charset=utf-8" ;;
     *.json) content_type="application/json; charset=utf-8" ;;
+    *.jsonld) content_type="application/ld+json" ;;
     *.jpg|*.jpeg) content_type="image/jpeg" ;;
     *.png)  content_type="image/png" ;;
     *.webp) content_type="image/webp" ;;
