@@ -76,8 +76,11 @@ describe('llms.txt', () => {
       .toEqual(listedPosts.map(slug => `${site}/post/${slug}.md`));
   });
 
-  test('every same-site link points to a built file', () => {
-    expect(links.filter(l => l.startsWith(site) && !existsSync(join(dist, target(l))))).toEqual([]);
+  // public/cv/ is not in git: it is uploaded from a workstation, so a clean checkout does not build it.
+  test('every same-site link outside /cv/ points to a built file', () => {
+    const built = links.filter(l => l.startsWith(site) && !l.startsWith(`${site}/cv/`));
+    expect(built.length).toBeGreaterThan(listedPosts.length);
+    expect(built.filter(l => !existsSync(join(dist, target(l))))).toEqual([]);
   });
 });
 
