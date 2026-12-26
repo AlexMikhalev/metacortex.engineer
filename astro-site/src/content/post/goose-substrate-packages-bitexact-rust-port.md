@@ -9,6 +9,8 @@ date: "2026-10-29"
 draft: false
 ---
 
+**Correction, 26 December 2026:** `libs/bbtree` is not bit-exact on every input. It passes the corpora described below and matches Rust on the benchmark's default seed. With one other seed, the same benchmark stops with an index-out-of-bounds error where `std::BTreeMap` completes. We have not found the cause, which may be in our library or in the generated C. Do not rely on `libs/bbtree` until that is fixed. The timings use the default seed and do not change.
+
 Shipped: three reusable packages for Terraphim's search and agent substrate, written in Goose — the compiled language from the author of FlatBuffers — and verified not against hand-written expectations but against the Rust crates' own test suites.
 
 - `libs/ahashmap` — `ahash` 0.8.12 + `rustc-hash` 2.1.3, bit-exact (124/124 vectors)
@@ -86,7 +88,7 @@ We then ran that follow-up properly — a full optimisation harness: crate-oracl
 4. **Byte-class packed DFA** — the aho-corasick crate's own dense-DFA shape: 256-wide transitions folded to ~30 equivalence classes (8x smaller table, better cache residency)
 5. **Batch lanes** — 16 interleaved btree descents so the memory system overlaps the per-level dependent loads
 
-**Verified, triple-oracle** — every optimisation is gated by the same corpora plus a fuzz layer: 8,298 hash vectors from the real crates (incl. regex 1.13.1 testdata mined), 51 random AC cases, 35,000 btree ops across `std::BTreeMap` *and* a Python oracle, and self-oracle property tests (native ≡ pure on every random input). Sinks stay bit-identical.
+**Verified, triple-oracle** — every optimisation is gated by the same corpora plus a fuzz layer: 8,298 hash vectors from the real crates (incl. regex 1.13.1 testdata mined), 51 random AC cases, 35,000 btree ops across `std::BTreeMap` *and* a Python oracle, and self-oracle property tests (native ≡ pure on every random input). Sinks stay bit-identical on the default seed.
 
 ![Verification pipeline](/img/goose-verify.svg)
 

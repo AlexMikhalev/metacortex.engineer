@@ -130,7 +130,7 @@ Blood and Goose both make memory safety a type-checking question, but they answe
 - **Blood's service typing is the closest thing here to a trust base in a signature.** `needs { std.sys.Clock }` says on the function what it depends on, the compiler resolves it at compile time, and a test can replace that service. It is a useful design for any harness. It does not say the function is correct.
 - **Contracts checked at runtime are tests, not proofs.** Blood's policy says this itself. The distinction from Rattle is worth keeping straight when a language uses the same words, `requires` and `ensures`.
 - **Do not adopt Blood for production yet.** The project says it is early pre-alpha, has no backward compatibility before 1.0, has known ownership gaps, and ships unaudited cryptography and TLS. Those are the project's own words.
-- **For our substrate work**, Blood joins Cleverlang as a fast measured port to watch. Goose stays usable today on both our platforms. Rattle stays a design comparison until someone pays for the bootstrap.
+- **For our substrate work**, Blood joins Cleverlang as a fast measured port to watch. Goose runs today on both our platforms, but our B+ tree port has an open fault (see "Alternate seeds" below). Rattle stays a design comparison until someone pays for the bootstrap.
 
 ## What we did not check
 
@@ -139,4 +139,4 @@ Blood and Goose both make memory safety a type-checking question, but they answe
 - **One host, one compiler build, one setting.** Linux x86-64 only for the timings, Blood 0.0.20 build `46d1449e`, `blood build --release`. The port also ran bit-exact on macOS arm64, unmeasured.
 - **Rattle.** Not built and not benchmarked. It has no release binary, and its documented Bazel bootstrap takes 4 to 6 hours on 12 cores with 32 GiB. The AnTT probe results are the ones from our 18 December post.
 - **Match positions.** Aho-Corasick is compared by the hit-count sink and a port unit test for overlap order, not position by position against Rust.
-- **Alternate seeds.** Two sets against the Rust reference, plus one auditor-chosen set without an oracle. The port reads its seeds from the environment for more.
+- **Alternate seeds.** Two sets against the Rust reference, plus one auditor-chosen set without an oracle. The port reads its seeds from the environment for more. **Added 26 December 2026:** the Goose port was timed and checked on the default seeds only. We have since run its B+ tree with one other seed, and it stops with an index-out-of-bounds error, cause not yet found. The Goose timings above are for the default seeds, where its outputs match Rust.

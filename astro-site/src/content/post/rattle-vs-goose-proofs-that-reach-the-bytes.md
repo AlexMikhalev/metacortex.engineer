@@ -87,7 +87,7 @@ This is the most complete statement of limits that we have seen from a verificat
 
 The two languages answer different questions. Goose asks how fast and safe the default can be with no annotations at all. Rattle asks how far a proof can reach. Neither answers the other's question.
 
-For our substrate code, Goose stays usable today on both of our platforms, and Rattle does not. Rattle could join the bit-exact benchmark as a seventh language on our x86-64 Linux host. It would be the first entry whose speed figure comes with a proof of what it computes.
+For our substrate code, Goose runs today on both of our platforms, and Rattle does not. (Added 26 December 2026: our Goose B+ tree port stops with an index error on one alternate seed, cause not yet found.) Rattle could join the bit-exact benchmark as a seventh language on our x86-64 Linux host. It would be the first entry whose speed figure comes with a proof of what it computes.
 
 ## Four rules to take
 

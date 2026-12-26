@@ -1,6 +1,6 @@
 ---
 title: "Six Languages, One Bit-Exact Benchmark: Cleverlang, Strata, Goose, V and Osprey Against Rust"
-subtitle: "We re-ran our Goose substrate benchmark with two new verified languages. Every port matches the Rust crates bit for bit. Cleverlang, with its checks left on, runs at or below our Rust baseline on Linux."
+subtitle: "We re-ran our Goose substrate benchmark with two new verified languages. On the benchmark's default seeds, every port matches the Rust crates bit for bit. Cleverlang, with its checks left on, runs at or below our Rust baseline on Linux."
 slug: "six-languages-one-bit-exact-benchmark"
 description: "A follow-up to the Goose Rust-port post. Aho-Corasick, aHash, FxHash and a B+ tree ported to Cleverlang and Strata, checked bit for bit against the Rust crates, and timed on a pinned Linux core and on macOS. The post also covers what the October 'faster than Rust' hash result really measured."
 tags: ["cleverlang", "strata", "goose", "rust", "benchmarks", "verification", "aho-corasick", "programming-languages"]
@@ -9,7 +9,9 @@ date: "2026-12-04"
 draft: false
 ---
 
-In October we [ported three Rust substrates to Goose](/post/goose-substrate-packages-bitexact-rust-port/) and checked them bit for bit against the real crates. The three were:
+**Correction, 26 December 2026:** this post first said that every port computes exactly what the Rust crates compute. That holds for the default seeds, which are the only ones we had run for Goose, V and Osprey. We have since run our Goose port of the B+ tree with one other seed. It stops with an index-out-of-bounds error where Rust's `BTreeMap` completes. We have not found the cause, which may be in our library or in the generated C. The timings below use the default seeds, where the outputs match, so they do not change.
+
+In October we [ported three Rust substrates to Goose](/post/goose-substrate-packages-bitexact-rust-port/) and checked them against the real crates, on test corpora and the default seeds. The three were:
 
 - `aho-corasick`;
 - `ahash` and `rustc-hash`;
@@ -19,7 +21,7 @@ This post re-runs that benchmark with six languages. Two of them are new verific
 
 ## The short version
 
-**Correctness.** Every port in all six languages computes exactly what the Rust crates compute, on every run.
+**Correctness.** On the default seeds, every port in all six languages computes exactly what the Rust crates compute, on every timed run. Cleverlang and Strata also match on a second seed set. Our Goose B+ tree does not: see the correction above. V and Osprey were not run on other seeds.
 
 **Cleverlang** is the stand-out.
 - It is pure Cleverlang, with overflow and bounds checks left on.
@@ -54,7 +56,7 @@ The runner refuses to print timings unless all three equal Rust's. The oracle is
 
 - **V and Osprey** ports already existed.
 - **Strata and Cleverlang** ports are new in this round. Each was written by a coding agent against the V port as the template, and took 16 to 17 minutes of agent time to reach a correct port.
-- **A different-seed check.** To rule out a port that simply prints the expected outputs, I re-ran both new ports with seeds the agents never saw, against a seed-parametrised copy of the Rust reference. Both matched.
+- **A different-seed check.** To rule out a port that simply prints the expected outputs, I re-ran both new ports with seeds the agents never saw, against a seed-parametrised copy of the Rust reference. Both matched. I did not run this check on the Goose, V or Osprey ports at the time.
 
 ## Linux: the clean run
 
@@ -138,7 +140,7 @@ On today's Linux run:
 | aHash | 0.78x to 0.83x | 1.84x to 1.89x |
 | FxHash | 0.66x | about 1.8x |
 
-The method itself holds up well: six languages, two written in an afternoon, all checked against the same golden corpora.
+The method needs one repair. Six languages, two of them written in an afternoon, were all checked against the same default outputs. A single seed was not enough: it missed the fault in our Goose B+ tree. Every port should pass a second seed before we call it bit-exact.
 
 ## Cleverlang's proof reports
 
