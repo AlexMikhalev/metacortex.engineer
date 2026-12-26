@@ -17,11 +17,9 @@ Shipped: three reusable packages for Terraphim's search and agent substrate, wri
 - `libs/ahocorasick` — `aho-corasick` 1.1.3 semantics, 340/340 corpus cases
 - `libs/bbtree` — ordered map over a B+ tree, 5900/5900 ops vs `std::BTreeMap`
 
-All merged to `flashmap-goose` on `task/19-substrate-packages`, PR #20.
-
 ## Why Goose
 
-We already run `flashmap-goose`: a Goose port of the FlashMap speculative-decoding substrate, with 25+39 golden checks green. Terraphim's grep and agent components need the same treatment, but they sit on three crates with *exact* semantics — you can't hand-wave "mostly the same":
+We already run a Goose port of the FlashMap speculative-decoding substrate, with 25+39 golden checks green. Terraphim's grep and agent components need the same treatment, but they sit on three crates with *exact* semantics — you can't hand-wave "mostly the same":
 
 - `aho-corasick` — the match engine behind thesaurus-driven search
 - `ahash` / `rustc-hash` — the table hashing used across rolegraphs, embeddings and command tables
