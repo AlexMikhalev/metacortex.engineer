@@ -125,8 +125,6 @@ class LlmsMdTest(unittest.TestCase):
         good = llms.read_text()
         llms.write_text(good.replace("> An example.\n", ""))
         self.assertEqual(self.errors(), ["llms.txt: no blockquote summary after the title"])
-        llms.write_text(good.replace("> An example.", ">"))
-        self.assertEqual(self.errors(), ["llms.txt: no blockquote summary after the title"])
         llms.write_text(good + "\n## Empty\n")
         self.assertEqual(self.errors(), ["llms.txt: section 'Empty' has no link list"])
         llms.write_text("# T\n\n> S.\n\n" + "- [Docs](docs/index.md)\n## X\n- [Home](index.md)\n")
@@ -140,6 +138,30 @@ class LlmsMdTest(unittest.TestCase):
         md = self.site / "tags.md"
         md.write_text(md.read_text() + "\n<div>Tags use and here</div>\n")
         self.assertEqual(self.errors(), ["tags.md: is HTML, not Markdown"])
+
+    def test_empty_blockquote_and_other_block_tags_fail(self):
+        self.build()
+        llms = self.site / "llms.txt"
+        good = llms.read_text()
+        llms.write_text(good.replace("> An example.", ">"))
+        self.assertEqual(self.errors(), ["llms.txt: no blockquote summary after the title"])
+        llms.write_text(good)
+        md = self.site / "docs/start.md"
+        body = md.read_text()
+        for tag in ("aside", "dl", "figure", "details"):
+            md.write_text(f"{body}\n<{tag}>x</{tag}>\n")
+            self.assertEqual(self.errors(), ["docs/start.md: is HTML, not Markdown"], tag)
+
+    def test_wrapped_or_comment_prefixed_html_and_missing_page_link_fail(self):
+        self.build()
+        md = self.site / "docs/start.md"
+        body = md.read_text()
+        for wrapped in (f"<!-- c -->\n<html>\n{body}", f"<main><p>{body}</p></main>",
+                        f"<article>\n{body}", f"<p>{body}"):
+            md.write_text(wrapped)
+            self.assertEqual(self.errors(), ["docs/start.md: is HTML, not Markdown"], wrapped[:20])
+        md.write_text(f"{body}\n[Gone](missing/index.md)\n")
+        self.assertEqual(self.errors(), ["docs/start.md: broken link missing/index.md"])
 
     def test_broken_link_inside_markdown_fails(self):
         self.write("shot.html", '<html><body><main><h1>Shot</h1><img src="/a.png" alt="shot">'

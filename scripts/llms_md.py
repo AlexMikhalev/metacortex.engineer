@@ -12,7 +12,6 @@ already ships `about.md` beside `about/`, that file is the page's Markdown.
 
 import argparse
 import fnmatch
-import itertools
 import re
 import sys
 from html.parser import HTMLParser
@@ -342,7 +341,8 @@ def visible_words(tree):
 LINK_ITEM = re.compile(r"^\s*[-*] \[(?:[^\[\]]|\[[^\]]*\])*\]\(([^)\s]+)\)")
 HTML_TAG = re.compile(r"(?<!\\)<(!doctype|/?(html|head|body|div|p|span|table|tbody|thead|tr|td|th|"
                       r"ul|ol|li|a|img|h[1-6]|section|article|main|header|footer|nav|script|"
-                      r"style|br|pre|code|button|form|input)(?=[\s/>]))", re.I)
+                      r"style|br|pre|code|button|form|input|aside|dl|dt|dd|figure|figcaption|details|summary|"
+                      r"blockquote|iframe|video|audio|picture|svg|textarea|select|option|label)(?=[\s/>]))", re.I)
 
 
 def prose(markdown):
@@ -359,8 +359,7 @@ def parse_llms(text):
         return ["llms.txt: missing or empty"], links
     if not lines[0].startswith("# "):
         errors.append("llms.txt: first line is not an H1 title")
-    quote_lines = itertools.takewhile(lambda line: line.startswith(">"), lines[1:])
-    if not any(line.strip("> \t") for line in quote_lines):
+    if len(lines) < 2 or not lines[1].startswith(">") or not lines[1].lstrip("> ").strip():
         errors.append("llms.txt: no blockquote summary after the title")
     if sum(line.startswith("# ") for line in prose(text).split("\n")) > 1:
         errors.append("llms.txt: more than one H1")
