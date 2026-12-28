@@ -77,7 +77,7 @@ After the edit it reused 811 passes. It ran the other 577 again, because the edi
 
 ### Why the new worktree is not
 
-In the new worktree, Subrosa reused compiled code but **none** of the passes. All 1,388 tests ran again. We did not trace the cause. The likely one is that a test can see its working directory, and a new worktree has a different one.
+In the new worktree, Subrosa reused compiled code but **none** of the passes. All 1,388 tests ran again. We did not trace the cause. In a separate check, even a test of a pure function ran again in a second directory, so the directory itself seems to count as an input.
 
 So this row measures a build plus a full test run. A build alone may look very different. The Subrosa project [reports 0.109 s against 5.328 s for Cargo](https://github.com/rebasedinc/subrosa/blob/subrosa-v0.3.0/benchmarks/README.md) for building ripgrep in a second worktree on a Mac, from one run of each tool. We did not time a build alone.
 
