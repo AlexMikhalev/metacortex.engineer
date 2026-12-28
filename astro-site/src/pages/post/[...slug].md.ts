@@ -1,5 +1,6 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { getPublishedPosts, postPath, postSummary, type Post } from '../../lib/posts';
+import newsletter from '../../components/newsletter-copy.md?raw';
 
 export const getStaticPaths = (async () =>
   (await getPublishedPosts()).map(post => ({ params: { slug: post.slug }, props: { post } }))
@@ -18,7 +19,7 @@ export const GET: APIRoute<{ post: Post }> = ({ props: { post }, site }) => {
     '---',
   ].join('\n');
 
-  return new Response(`${header}\n\n${post.body.trim()}\n`, {
+  return new Response(`${header}\n\n${post.body.trim()}\n\n## Metacortex Engineer by email\n\n${newsletter}`, {
     headers: { 'content-type': 'text/markdown; charset=utf-8' },
   });
 };

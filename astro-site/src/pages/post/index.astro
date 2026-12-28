@@ -1,4 +1,5 @@
 ---
+import Newsletter from '../../components/Newsletter.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BlogCard from '../../components/BlogCard.astro';
 import { getPublishedPosts, postSummary } from '../../lib/posts';
@@ -8,6 +9,7 @@ const posts = await getPublishedPosts();
 <BaseLayout title="Blog | Metacortex Engineer" description="Blog posts by Dr Alexander Mikhalev on AI, NLP, distributed systems, and engineering.">
   <div style="margin-top: 80px; padding: 2rem; max-width: 1200px; margin-left: auto; margin-right: auto;">
     <h1 class="section-title">Blog</h1>
+    <Newsletter />
     <div class="blog-list">
       {posts.map(post => (
         <BlogCard
