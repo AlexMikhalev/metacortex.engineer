@@ -1,4 +1,5 @@
 ---
+import Newsletter from '../../components/Newsletter.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { formatDate, postMarkdownPath } from '../../lib/posts';
@@ -38,5 +39,6 @@ const tags = Array.isArray(post.data.tags) ? post.data.tags : [];
         ))}
       </div>
     )}
+    {!post.data.draft && <Newsletter />}
   </article>
 </BaseLayout>

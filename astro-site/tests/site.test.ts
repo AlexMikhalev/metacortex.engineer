@@ -112,3 +112,17 @@ test('both books are reachable and the article links to the direct edition', () 
   expect(read('rss.xml')).toContain(site + article);
   expect(read('sitemap-0.xml')).toContain(site + article);
 });
+
+test('the writing section, blog and each published article offer both personal newsletters', () => {
+  const routes = ['index.html', 'post/index.html', ...listedPosts.map(slug => `post/${slug}/index.html`)];
+  expect(routes).toContain('post/mind-management-ai/index.html');
+  for (const path of routes) {
+    const html = read(path);
+    expect(html.match(/id="newsletter-title"/g)).toHaveLength(1);
+    const newsletter = html.match(/<aside[^>]*aria-labelledby="newsletter-title"[^>]*>([\s\S]*?)<\/aside>/)?.[1] ?? '';
+    expect([...newsletter.matchAll(/href="([^"]+)"/g)].map(m => m[1])).toEqual([
+      'https://alexmikhalev.substack.com/subscribe',
+      'https://metacortexengineer.beehiiv.com/subscribe',
+    ]);
+  }
+});
