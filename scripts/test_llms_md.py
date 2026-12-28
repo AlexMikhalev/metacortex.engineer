@@ -84,6 +84,15 @@ class LlmsMdTest(unittest.TestCase):
         (self.site / "docs.md").unlink()
         self.assertIn("docs/: no Markdown version (docs/index.md)", self.errors())
 
+    def test_adjacent_inline_elements_stay_separate_words(self):
+        self.write("tags.html", "<html><body><main><h1>Tags</h1><div><span>Rust</span>"
+                   '<span>AI</span></div><p><a href="/docs/">One</a><a href="/">Two</a></p>'
+                   "</main></body></html>")
+        self.build()
+        md = (self.site / "tags.md").read_text()
+        self.assertIn("Rust AI", md)
+        self.assertIn("[One](https://example.test/docs/) [Two](https://example.test/)", md)
+
     def test_new_page_without_markdown_fails(self):
         self.build()
         self.write("new/index.html", PAGE.format(title="New"))

@@ -101,7 +101,13 @@ def content_root(tree):
 
 def inline(node, base):
     out = []
+    kids = []
     for kid in node.kids:
+        # Adjacent elements (badges, buttons) are laid out apart by CSS only.
+        if kids and isinstance(kid, Node) and isinstance(kids[-1], Node):
+            kids.append(" ")
+        kids.append(kid)
+    for kid in kids:
         if isinstance(kid, str):
             out.append(re.sub(r"\s+", " ", kid))
             continue
