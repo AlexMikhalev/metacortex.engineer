@@ -7,8 +7,8 @@ import { getPublishedPosts, postMarkdownPath, postSummary } from '../lib/posts';
 
 const oneLine = (text: string) => text.replace(/\s+/g, ' ').trim();
 
-const item = (name: string, url: string | undefined, description: string) => {
-  const label = url ? `[${name.replace(/[[\]]/g, '\\$&')}](${url})` : `**${name}**`;
+const item = (name: string, url: string, description: string) => {
+  const label = `[${name.replace(/[[\]]/g, '\\$&')}](${url})`;
   return description ? `- ${label}: ${oneLine(description)}` : `- ${label}`;
 };
 
@@ -33,9 +33,11 @@ I combine technology direction with hands-on Rust, Python and TypeScript enginee
 
 This site is built with Astro 5.x, deployed on Cloudflare R2 via a Worker router. No frameworks, vanilla CSS only.
 
+Links under Posts open the Markdown version of each post, newest first.
+
 ## Core Projects
 
-${projects.map(project => item(project.title, project.url, project.description)).join('\n')}
+${projects.map(project => item(project.title, project.url ?? url('/#projects'), project.description)).join('\n')}
 
 ## Books
 
@@ -58,8 +60,6 @@ ${[
 ].join('\n')}
 
 ## Posts
-
-Each link opens the Markdown version of the post, newest first.
 
 ${posts.map(post => item(post.data.title, url(postMarkdownPath(post)), postSummary(post))).join('\n')}
 
