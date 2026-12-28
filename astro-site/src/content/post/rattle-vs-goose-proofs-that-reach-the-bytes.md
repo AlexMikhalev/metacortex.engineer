@@ -133,3 +133,5 @@ The general rule for any verification gate: **the exit code of the everyday comm
 - The probe used tiny projects. It says nothing about AnTT at Mathlib scale.
 - We did not reproduce the zlib, ray tracer or Mathlib results.
 - The Goose figures are our own measurements from December, on Goose as it was then.
+
+**On lang-bench.dev:** [the design comparison of Rattle and Goose](https://lang-bench.dev/compared/rattle/) as one table. Rattle is not benchmarked there either.

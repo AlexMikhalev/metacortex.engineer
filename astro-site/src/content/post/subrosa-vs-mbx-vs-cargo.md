@@ -210,4 +210,6 @@ Subrosa keeps its build output under `target/.subrosa/`.
 - **The projects' own benchmarks.** We did not reproduce them.
 - **Other caches.** sccache and kache are not in this comparison.
 
+**On lang-bench.dev:** [every post in this series](https://lang-bench.dev/posts/), and our language benchmarks. The Subrosa measurements are only in this post.
+
 An AI coding agent, Claude, ran these measurements and drafted this post.

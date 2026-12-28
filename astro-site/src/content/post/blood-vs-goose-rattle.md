@@ -140,3 +140,5 @@ Blood and Goose both make memory safety a type-checking question, but they answe
 - **Rattle.** Not built and not benchmarked. It has no release binary, and its documented Bazel bootstrap takes 4 to 6 hours on 12 cores with 32 GiB. The AnTT probe results are the ones from our 18 December post.
 - **Match positions.** Aho-Corasick is compared by the hit-count sink and a port unit test for overlap order, not position by position against Rust.
 - **Alternate seeds.** Two sets against the Rust reference, plus one auditor-chosen set without an oracle. The port reads its seeds from the environment for more. **Added 26 December 2026:** the Goose port was timed and checked on the default seeds only. We have since run its B+ tree with one other seed, and it stops with an index-out-of-bounds error, cause not yet found. The Goose timings above are for the default seeds, where its outputs match Rust.
+
+**On lang-bench.dev:** [the current Blood verdicts and results](https://lang-bench.dev/languages/blood/).

@@ -95,3 +95,5 @@ The evolutionary sweeper (`bench/evolve.py`) earned its keep on day one: it foun
 ## Dedup, and What's Next
 
 The port killed three duplicated copies of the automaton and thesaurus modules — `tgrep`, `agent`, and `thesaurus/` (now a package) all consume `libs/`. The next step is swapping the remaining bespoke structures in `terraphim-grep`'s Goose port onto these packages, then the agent command tables onto `ahashmap` + `bbtree`.
+
+**On lang-bench.dev:** [the current Goose verdicts and results](https://lang-bench.dev/languages/goose/), with the benched B+ tree, and [the corrections](https://lang-bench.dev/corrections/).

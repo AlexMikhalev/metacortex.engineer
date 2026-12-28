@@ -174,3 +174,5 @@ For comparison, Strata 0.5.8 reported a function proven from the same kind of fa
 - **The Rust baseline uses application-style APIs, not hand-tuned code.**
 
 The next round will close those gaps and add a like-for-like Rust row.
+
+**On lang-bench.dev:** [the results tables](https://lang-bench.dev/results/substrate/) from the raw session files, [a page for each language](https://lang-bench.dev/languages/) and [the corrections](https://lang-bench.dev/corrections/).
