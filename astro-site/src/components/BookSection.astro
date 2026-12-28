@@ -1,8 +1,23 @@
 ---
 import book from '../data/book.json';
+import mind from '../data/mind-management.json';
 ---
 <section id="book">
-  <h2 class="section-title">Book</h2>
+  <h2 class="section-title">Books</h2>
+  <div class="book-layout">
+    <div class="book-cover">
+      <img src="/img/book/mind-management-ai.jpg" alt={`Cover of ${mind.title}`} loading="lazy" width="1600" height="2560" />
+    </div>
+    <div class="book-detail">
+      <h3 class="book-title">{mind.title}</h3>
+      <p class="book-subtitle">New book and field workbook</p>
+      <p class="book-description">{mind.description}</p>
+      <div class="book-links">
+        <a href={mind.url} class="btn btn-primary">Direct edition and workbook</a>
+        <a href="/post/mind-management-ai/" class="btn btn-secondary">Why I wrote the book</a>
+      </div>
+    </div>
+  </div>
   <div class="book-layout">
     <div class="book-cover">
       <img src="/img/book/context-engineering-cover.jpg" alt="Cover of Context Engineering: Designing AI That Understands, Remembers, Acts and Learns" loading="lazy" width="800" height="1280" />

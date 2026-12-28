@@ -94,3 +94,18 @@ test('the home page shows the five newest posts', () => {
   const shown = [...section.matchAll(/<a href="\/post\/([^"]+)\/"/g)].map(m => m[1]);
   expect(shown).toEqual(listedPosts.slice(0, 5));
 });
+
+test('both books are reachable and the article links to the direct edition', () => {
+  const books = read('index.html').split('<section id="book">')[1].split('</section>')[0];
+  const store = 'https://terraphim-skills.md/books/mind-management-ai/';
+  const article = '/post/mind-management-ai/';
+  expect(books).toContain(`href="${store}"`);
+  expect(books).toContain(`href="${article}"`);
+  expect(books).toContain('https://www.amazon.co.uk/dp/B0HMZBWH5Q');
+  expect(books).toContain('https://www.amazon.com/dp/B0HMZBWH5Q');
+  expect(read('post/mind-management-ai/index.html')).toContain(`href="${store}"`);
+  expect(read('post/mind-management-ai.md')).toContain(store);
+  expect(read('llms.txt')).toContain(store);
+  expect(read('rss.xml')).toContain(site + article);
+  expect(read('sitemap-0.xml')).toContain(site + article);
+});
