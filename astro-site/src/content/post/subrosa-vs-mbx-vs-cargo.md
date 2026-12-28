@@ -44,6 +44,8 @@ The workload is [ripgrep 16.0.0](https://github.com/BurntSushi/ripgrep/releases/
 
 We ran five rounds and changed the order of the tools each time. Every round used new worktrees and an empty store. All three tools reported 1,388 passing tests.
 
+We timed the public mbx release, 2.6.1. For our own builds we run [our fork of mbx](https://github.com/terraphim/mr-boxington/releases/tag/v2.6.2), which adds limits on the size of its cache metadata. So we are mbx users, and you should read our choice with that in mind.
+
 Median wall time in seconds, with the range in brackets:
 
 | Step | Cargo | mbx | Subrosa |
