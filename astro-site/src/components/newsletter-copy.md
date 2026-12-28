@@ -1,0 +1,1 @@
+On [Substack](https://alexmikhalev.substack.com/subscribe) I write about what happens when I use the AI systems I build. On [beehiiv](https://metacortexengineer.beehiiv.com/subscribe) I give you an experiment to try on a job of your own.

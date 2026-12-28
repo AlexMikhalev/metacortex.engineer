@@ -1,11 +1,9 @@
+---
+import { Content as NewsletterCopy } from './newsletter-copy.md';
+---
 <aside class="newsletter" aria-labelledby="newsletter-title">
   <h2 id="newsletter-title">Metacortex Engineer by email</h2>
-  <p>
-    On <a href="https://alexmikhalev.substack.com/subscribe">Substack</a> I write about
-    what happens when I use the AI systems I build.
-    On <a href="https://metacortexengineer.beehiiv.com/subscribe">beehiiv</a>
-    I give you an experiment to try on a job of your own.
-  </p>
+  <NewsletterCopy />
 </aside>
 
 <style>
@@ -19,7 +17,7 @@
     font-size: 1.2rem;
     margin-bottom: 0.4rem;
   }
-  a {
+  .newsletter :global(a) {
     color: var(--primary-dark);
     font-weight: 600;
     text-decoration: underline;

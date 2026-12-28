@@ -57,7 +57,7 @@ describe('Markdown posts', () => {
       const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)![1];
       const [, header, body] = read(`post/${slug}.md`).match(/^---\n([\s\S]*?)\n---\n\n([\s\S]+)$/)!;
       expect(header).toContain(`canonical: ${canonical}`);
-      expect(body.trim().length).toBeGreaterThan(0);
+      expect(body.split('## Metacortex Engineer by email')[0].trim().length).toBeGreaterThan(0);
     }
   });
 
@@ -120,9 +120,14 @@ test('the writing section, blog and each published article offer both personal n
     const html = read(path);
     expect(html.match(/id="newsletter-title"/g)).toHaveLength(1);
     const newsletter = html.match(/<aside[^>]*aria-labelledby="newsletter-title"[^>]*>([\s\S]*?)<\/aside>/)?.[1] ?? '';
-    expect([...newsletter.matchAll(/href="([^"]+)"/g)].map(m => m[1])).toEqual([
+    const subscriptions = [
       'https://alexmikhalev.substack.com/subscribe',
       'https://metacortexengineer.beehiiv.com/subscribe',
-    ]);
+    ];
+    expect([...newsletter.matchAll(/href="([^"]+)"/g)].map(m => m[1])).toEqual(subscriptions);
+    const md = read(path === 'index.html' || path === 'post/index.html'
+      ? path.replace('.html', '.md')
+      : path.replace('/index.html', '.md'));
+    for (const url of subscriptions) expect(md).toContain(url);
   }
 });
