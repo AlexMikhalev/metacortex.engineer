@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "cp src/data/projects.json public/projects.json && astro build",
+    "build": "cp src/data/projects.json public/projects.json && astro build && python3 ../scripts/llms_md.py build dist --base-url https://metacortex.engineer --title metacortex.engineer --summary \"Dr Alexander Mikhalev\"",
     "test": "bun test",
     "preview": "astro preview",
     "check": "astro check"

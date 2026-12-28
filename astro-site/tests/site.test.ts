@@ -11,7 +11,10 @@ const read = (path: string) => readFileSync(join(dist, path), 'utf8');
 const isRedirect = (html: string) => html.includes('http-equiv="refresh"');
 const pages = files.filter(f => f.endsWith('.html') && !isRedirect(read(f)));
 const listedPosts = [...read('post/index.html').matchAll(/<a href="\/post\/([^"]+)\/"/g)].map(m => m[1]);
-const markdownPosts = files.filter(f => f.startsWith('post/') && f.endsWith('.md')).map(f => f.slice(5, -3));
+// post/index.md is the Markdown version of the blog listing, not of a post.
+const markdownPosts = files
+  .filter(f => f.startsWith('post/') && f.endsWith('.md') && f !== 'post/index.md')
+  .map(f => f.slice(5, -3));
 
 /** The file that a same-site URL is served from. */
 const target = (url: string) => {
@@ -72,7 +75,7 @@ describe('llms.txt', () => {
   });
 
   test('links every post', () => {
-    expect(links.filter(l => l.startsWith(`${site}/post/`) && l.endsWith('.md')))
+    expect(links.filter(l => l.startsWith(`${site}/post/`) && l.endsWith('.md') && l !== `${site}/post/index.md`))
       .toEqual(listedPosts.map(slug => `${site}/post/${slug}.md`));
   });
 
