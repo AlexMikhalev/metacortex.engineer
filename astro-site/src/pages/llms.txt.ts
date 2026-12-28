@@ -22,6 +22,17 @@ export const GET: APIRoute = async ({ site }) => {
 
 I combine technology direction with hands-on Rust, Python and TypeScript engineering. I lead the Terraphim AI privacy-preserving ecosystem and autonomous delivery infrastructure, alongside client architecture at Zestic AI. I am the author of ${book.title}: ${book.subtitle} (${book.year}).
 
+**Skills**
+
+- AI & Data Science: NLP, Machine Learning, Knowledge Graphs, Deep Learning
+- Systems: Distributed Systems, Redis, Enterprise Architecture, Cyber-Physical Systems
+- Languages: Python, Rust, Graph Databases, VR/AR Development
+- Specialisations: Data Privacy, Synthetic Data, AI Ethics, Sensor Networks
+
+**Technical stack**
+
+This site is built with Astro 5.x, deployed on Cloudflare R2 via a Worker router. No frameworks, vanilla CSS only.
+
 ## Core Projects
 
 ${projects.map(project => item(project.title, project.url, project.description)).join('\n')}
@@ -51,17 +62,6 @@ ${[
 Each link opens the Markdown version of the post, newest first.
 
 ${posts.map(post => item(post.data.title, url(postMarkdownPath(post)), postSummary(post))).join('\n')}
-
-## Skills
-
-- AI & Data Science: NLP, Machine Learning, Knowledge Graphs, Deep Learning
-- Systems: Distributed Systems, Redis, Enterprise Architecture, Cyber-Physical Systems
-- Languages: Python, Rust, Graph Databases, VR/AR Development
-- Specialisations: Data Privacy, Synthetic Data, AI Ethics, Sensor Networks
-
-## Technical Stack
-
-This site is built with Astro 5.x, deployed on Cloudflare R2 via a Worker router. No frameworks, vanilla CSS only.
 
 ## Contact
 

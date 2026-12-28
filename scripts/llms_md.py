@@ -12,6 +12,7 @@ already ships `about.md` beside `about/`, that file is the page's Markdown.
 
 import argparse
 import fnmatch
+import itertools
 import re
 import sys
 from html.parser import HTMLParser
@@ -21,7 +22,7 @@ from urllib.parse import quote, unquote, urljoin, urlsplit
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
         "meta", "source", "track", "wbr"}
 DROP = {"script", "style", "nav", "noscript", "template", "svg", "iframe",
-        "button", "form", "select", "dialog", "head"}
+        "head"}
 BLOCK = {"address", "article", "aside", "blockquote", "body", "dd", "details",
          "div", "dl", "dt", "figcaption", "figure", "footer", "h1", "h2", "h3",
          "h4", "h5", "h6", "header", "hr", "li", "main", "ol", "p", "pre",
@@ -77,8 +78,21 @@ def walk(node):
 
 
 def hidden(node):
-    return (node.tag in DROP or "hidden" in node.attrs
-            or node.attrs.get("aria-hidden") == "true")
+    # The `hidden` attribute is not a reason to drop content: tab panels and
+    # download lists carry it until a script reveals them.
+    return node.tag in DROP or node.attrs.get("aria-hidden") == "true"
+
+
+# Tables that mark yes/partial/no with an icon alone would otherwise lose it.
+ICON_WORDS = {"fa-check": "Yes", "fa-minus": "Partial", "fa-xmark": "No", "fa-times": "No"}
+
+
+def cell_text(cell, base):
+    text = " ".join(inline(cell, base).split())
+    if not text:
+        classes = {c for n in walk(cell) for c in (n.attrs.get("class") or "").split()}
+        text = " ".join(word for icon, word in ICON_WORDS.items() if icon in classes)
+    return text.replace("|", "\\|")
 
 
 def text_of(node, raw=False):
@@ -89,6 +103,16 @@ def text_of(node, raw=False):
         elif raw or not hidden(kid):
             out.append("\n" if kid.tag == "br" else text_of(kid, raw))
     return "".join(out)
+
+
+def input_text(node):
+    kind = node.attrs.get("type", "text").lower()
+    if kind == "hidden":
+        return ""
+    if kind in ("submit", "button"):
+        return f" {node.attrs.get('value', '')} "
+    name = node.attrs.get("aria-label") or node.attrs.get("placeholder")
+    return f" (Field: {name}) " if name else ""
 
 
 def content_root(tree):
@@ -109,13 +133,17 @@ def inline(node, base):
         kids.append(kid)
     for kid in kids:
         if isinstance(kid, str):
-            out.append(re.sub(r"\s+", " ", kid))
+            out.append(re.sub(r"\s+", " ", kid).replace("<", "\\<"))
             continue
         if hidden(kid):
             continue
         tag = kid.tag
         if tag == "br":
             out.append("\n")
+        elif tag == "input":
+            out.append(input_text(kid))
+        elif tag == "option":
+            out.append(f" {' '.join(text_of(kid).split())};")
         elif tag == "img":
             if kid.attrs.get("alt") and kid.attrs.get("src"):
                 out.append(f"![{kid.attrs['alt']}]({urljoin(base, kid.attrs['src'])})")
@@ -191,7 +219,7 @@ def blocks(node, base):
         elif tag == "table":
             rows = []
             for tr in (n for n in walk(kid) if n.tag == "tr"):
-                cells = [" ".join(inline(c, base).split()).replace("|", "\\|")
+                cells = [cell_text(c, base)
                          for c in tr.kids if isinstance(c, Node) and c.tag in ("td", "th")]
                 if cells:
                     rows.append(cells)
@@ -239,7 +267,8 @@ def pages(site, excludes):
             continue
         url = rel[: -len("index.html")] if path.name == "index.html" else rel
         sibling = url.rstrip("/") + ".md"
-        shipped = url.endswith("/") and (site / sibling).is_file()
+        shipped = (url.endswith("/") and (site / sibling).is_file()
+                   and not (site / (url.rstrip("/") + ".html")).is_file())
         yield path, sibling if shipped else rel[:-5] + ".md", url, tree
 
 
@@ -255,7 +284,12 @@ def label(text):
     return text.replace("[", "(").replace("]", ")")
 
 
-def build(site, base, title, summary, excludes):
+def is_authored(site, path, md_rel, authored):
+    rel = path.relative_to(site).as_posix()
+    return md_rel != rel[:-5] + ".md" or any(fnmatch.fnmatch(rel, p) for p in authored)
+
+
+def build(site, base, title, summary, excludes, authored=()):
     sections = {}
     found = list(pages(site, excludes))
     tops = {url.split("/")[0] for _, _, url, _ in found if "/" in url.rstrip("/")}
@@ -268,9 +302,9 @@ def build(site, base, title, summary, excludes):
         body = blocks(content_root(tree), page_url)
         if not re.search(r"^# ", body, re.M):
             body = f"# {page_title}\n\n{body}"
-        if md_rel == path.relative_to(site).as_posix()[:-5] + ".md":
-            (site / md_rel).write_text(f"{body.strip()}\n\nSource: {page_url}\n",
-                                       encoding="utf-8")
+        # Hand-written Markdown (--authored, or a shipped sibling) is only linked.
+        if not ((site / md_rel).is_file() and is_authored(site, path, md_rel, authored)):
+            (site / md_rel).write_text(f"{body.strip()}\n\nSource: {page_url}\n", encoding="utf-8")
         if f"]({urljoin(base, quote(md_rel))})" in head:
             continue
         top = url.split("/")[0]
@@ -305,41 +339,81 @@ def visible_words(tree):
     return words("".join(out))
 
 
-def check(site, base, excludes):
+LINK_ITEM = re.compile(r"^\s*[-*] \[(?:[^\[\]]|\[[^\]]*\])*\]\(([^)\s]+)\)")
+HTML_TAG = re.compile(r"(?<!\\)<(!doctype|/?(html|head|body|div|p|span|table|tbody|thead|tr|td|th|"
+                      r"ul|ol|li|a|img|h[1-6]|section|article|main|header|footer|nav|script|"
+                      r"style|br|pre|code|button|form|input)(?=[\s/>]))", re.I)
+
+
+def prose(markdown):
+    """Markdown with fenced and inline code removed."""
+    text = re.sub(r"^[ \t>]*(```+|~~~+).*?^[ \t>]*\1[ \t]*$", "", markdown, flags=re.M | re.S)
+    return re.sub(r"(`+)(?:(?!\1).)+?\1", "", text, flags=re.S)
+
+
+def parse_llms(text):
+    """Return (errors, links listed under an H2) for an llms.txt document."""
+    errors, links, sections = [], set(), {}
+    lines = [line for line in text.lstrip("\ufeff").strip().split("\n") if line.strip()]
+    if not lines:
+        return ["llms.txt: missing or empty"], links
+    if not lines[0].startswith("# "):
+        errors.append("llms.txt: first line is not an H1 title")
+    quote_lines = itertools.takewhile(lambda line: line.startswith(">"), lines[1:])
+    if not any(line.strip("> \t") for line in quote_lines):
+        errors.append("llms.txt: no blockquote summary after the title")
+    if sum(line.startswith("# ") for line in prose(text).split("\n")) > 1:
+        errors.append("llms.txt: more than one H1")
+    current = None
+    for line in lines[1:]:
+        if line.startswith("## "):
+            current = line[3:]
+            sections.setdefault(current, 0)
+        elif current is not None and (match := LINK_ITEM.match(line)):
+            sections[current] += 1
+            links.add(match[1])
+    if not sections:
+        errors.append("llms.txt: no H2 section")
+    errors += [f"llms.txt: section '{name}' has no link list" for name, n in sections.items() if not n]
+    return errors, links
+
+
+def resolves(site, base, url, external, redirects):
+    """Whether a same-site URL is served by a file in the built directory."""
+    path = unquote(urlsplit(url).path)
+    rel = path.removeprefix(urlsplit(base).path).lstrip("/")
+    if any(fnmatch.fnmatch(rel, p) for p in external) or path.rstrip("/") in redirects:
+        return True
+    options = [rel, f"{rel.rstrip('/')}/index.html".lstrip("/"), f"{rel.rstrip('/')}.html"]
+    return any((site / c).is_file() for c in options)
+
+
+def check(site, base, excludes, authored=(), external=()):
     errors = []
     llms = site / "llms.txt"
     text = llms.read_text(encoding="utf-8") if llms.is_file() else ""
-    lines = text.lstrip("\ufeff").strip().split("\n")
-    links = set(re.findall(r"^\s*[-*] \[[^\]]*\]\(([^)\s]+)\)", text, re.M))
-    if not text.strip():
-        errors.append("llms.txt: missing or empty")
-    else:
-        if not lines[0].startswith("# "):
-            errors.append("llms.txt: first line is not an H1 title")
-        if sum(line.startswith("# ") for line in lines) > 1:
-            errors.append("llms.txt: more than one H1")
-        if not any(line.startswith("## ") for line in lines):
-            errors.append("llms.txt: no H2 section")
-        if not links:
-            errors.append("llms.txt: no Markdown link list")
-
+    errors, links = parse_llms(text)
+    redirects = set()
+    if (site / "_redirects").is_file():
+        for line in (site / "_redirects").read_text(encoding="utf-8").splitlines():
+            if line.strip() and not line.startswith("#"):
+                redirects.add(line.split()[0].rstrip("/"))
     host = urlsplit(base).netloc
-    local = set()
-    for link in sorted(links):
-        url = urlsplit(urljoin(base, link))
-        if url.netloc != host:
-            continue
-        rel = unquote(url.path).removeprefix(urlsplit(base).path).lstrip("/")
-        target = site / rel
-        if target.is_dir() or rel == "":
-            target = target / "index.html"
-        if not target.is_file():
-            errors.append(f"llms.txt: broken link {link}")
-        local.add(rel)
+
+    def broken(link, parent):
+        url = urljoin(parent, link)
+        parts = urlsplit(url)
+        return (parts.scheme in ("http", "https") and parts.netloc == host
+                and not resolves(site, base, url, external, redirects))
+
+    every = set(re.findall(r"\]\(([^)\s]+)\)", prose(text)))
+    errors += [f"llms.txt: broken link {link}" for link in sorted(every) if broken(link, base)]
+    local = {unquote(urlsplit(urljoin(base, link)).path).removeprefix(urlsplit(base).path).lstrip("/")
+             for link in links if urlsplit(urljoin(base, link)).netloc == host}
 
     count = 0
     urls = set()
-    for _, md_rel, url, tree in pages(site, excludes):
+    for path, md_rel, url, tree in pages(site, excludes):
         count += 1
         urls.add(url)
         md = site / md_rel
@@ -348,14 +422,20 @@ def check(site, base, excludes):
             continue
         body = md.read_text(encoding="utf-8")
         content = re.sub(r"^(#.*|Source:.*)$", "", body, flags=re.M).strip()
-        if not body.strip() or (not content and visible_words(tree)):
+        # A page that consists of headings only is not empty.
+        if not body.strip() or (not content and visible_words(tree) - words(body)):
             errors.append(f"{md_rel}: empty")
-        elif re.match(r"\s*<(!doctype|html|head|body)\b", body, re.I):
+        elif (re.match(r"\s*<(!doctype|html|head|body)\b", body, re.I)
+              or (not is_authored(site, path, md_rel, authored) and HTML_TAG.search(prose(body)))):
             errors.append(f"{md_rel}: is HTML, not Markdown")
         else:
             want = visible_words(tree)
             if want and len(want & words(body)) / len(want) < 0.8:
                 errors.append(f"{md_rel}: does not correspond to its page")
+        page_url = urljoin(base, quote(url))
+        for link in sorted(set(re.findall(r"\]\(([^)\s]+)\)", prose(body)))):
+            if broken(link, page_url):
+                errors.append(f"{md_rel}: broken link {link}")
         if md_rel not in local:
             errors.append(f"llms.txt: {md_rel} is not linked")
     if not count:
@@ -381,15 +461,19 @@ def main(argv=None):
     ap.add_argument("--title", default="")
     ap.add_argument("--summary", default="")
     ap.add_argument("--exclude", action="append", default=[])
+    ap.add_argument("--authored", action="append", default=[],
+                    help="HTML glob whose existing Markdown is a hand-written source")
+    ap.add_argument("--external-path", action="append", default=[],
+                    help="path glob served outside SITE_DIR (dynamic route); say why in a comment")
     args = ap.parse_args(argv)
     base = args.base_url.rstrip("/") + "/"
     if args.command == "build":
         if not args.title or not args.summary:
             ap.error("build needs --title and --summary")
-        n = build(args.site, base, args.title, args.summary, args.exclude)
+        n = build(args.site, base, args.title, args.summary, args.exclude, args.authored)
         print(f"llms-md: wrote {n} Markdown pages and llms.txt")
         return 0
-    n, errors = check(args.site, base, args.exclude)
+    n, errors = check(args.site, base, args.exclude, args.authored, args.external_path)
     for error in errors:
         print(f"llms-md: {error}", file=sys.stderr)
     print(f"llms-md: checked {n} pages, {len(errors)} problems")
