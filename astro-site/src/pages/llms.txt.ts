@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import book from '../data/book.json';
+import mind from '../data/mind-management.json';
 import projects from '../data/projects.json';
 import social from '../data/social.json';
 import { getPublishedPosts, postMarkdownPath, postSummary } from '../lib/posts';
@@ -25,7 +26,9 @@ I combine technology direction with hands-on Rust, Python and TypeScript enginee
 
 ${projects.map(project => item(project.title, project.url, project.description)).join('\n')}
 
-## Book
+## Books
+
+${item(mind.title, mind.url, mind.description)}
 
 ${item(`${book.title}: ${book.subtitle}`, url('/#book'), `${book.status}. ${book.description}`)}
 ${book.links.map(link => item(link.label, link.url, '')).join('\n')}
