@@ -3,13 +3,15 @@ title: "Terraphim Agents Forge adds Blood support to Gitea"
 subtitle: "Try the public preview with a Blood repository, a working CI workflow and a Robot API for AI agents."
 slug: "terraphim-forge-blood-preview"
 description: "Explore a Blood repository on Terraphim Agents Forge. See syntax highlighting, inspect the CI runs and check how three jobs fit on two runners."
-tags: ["blood", "gitea", "terraphim", "ci", "ai-agents"]
+tags: ["blood", "bloodlang", "programming-languages", "gitea", "terraphim", "ci", "ai-agents"]
 author: "Dr Alexander Mikhalev"
 date: "2027-01-02"
 draft: false
 ---
 
 We have opened the [public preview of Terraphim Agents Forge](https://demo.terraphim-forge.com/), our GitHub alternative built on Gitea. Forge recognises Blood at repository level and highlights `.blood` files. AI agents can use the [Robot API](https://terraphim-forge.com/) to triage issues and claim work.
+
+Thanks to [Kit Langton](https://kitlangton.com/) and the team at [Anomaly](https://github.com/anomalyco/blood) for building the Blood programming language.
 
 ## Can three jobs finish in 37 seconds?
 
